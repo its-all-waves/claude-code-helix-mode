@@ -1,0 +1,14 @@
+{
+  "name": "helix-mode",
+  "version": "0.2.0",
+  "description": "Helix-style modal editing (select then act) in the prompt box",
+  "userConfig": {
+    "helix": {
+      "type": "string",
+      "title": "Helix mode",
+      "description": "Helix-style modal editing in the prompt box. Keep Editor mode on normal while this is on.",
+      "default": "on",
+      "options": ["on", "off"]
+    }
+  }
+}
