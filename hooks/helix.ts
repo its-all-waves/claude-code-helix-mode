@@ -209,8 +209,9 @@ export const press = (s: State, k: Key): Outcome => {
 
   if (k.key === 'escape') {
     if (s.pending !== null) return { state: { ...s, pending: null }, isConsumed: true }
-    if (s.mode === 'select') return { state: { ...s, mode: 'normal' }, isConsumed: true }
-    if (s.anchor !== s.head) return { state: { ...s, anchor: s.head }, isConsumed: true }
+    if (s.mode === 'select' || s.anchor !== s.head) {
+      return { state: { ...s, mode: 'normal', anchor: s.head }, isConsumed: true }
+    }
     return { state: s, isConsumed: false }
   }
 
@@ -363,6 +364,7 @@ const collapsedAt = (length: number, at: number) => {
 export const view = (s: State): { cursor: number; highlight: [number, number] | null } => {
   if (s.mode === 'insert') return { cursor: s.head, highlight: null }
   if (s.text.length === 0) return { cursor: 0, highlight: null }
+  if (s.anchor === s.head) return { cursor: clampNormal(s.text, s.head), highlight: null }
   const [a, b] = selectionRange(s)
   return { cursor: clampNormal(s.text, s.head), highlight: [a, b] }
 }
